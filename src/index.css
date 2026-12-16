@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-canvas: #060f1d;
+    --bg-panel: #0b192c;
+    --bg-panel-elevated: #0f223b;
+    --border-subtle: rgba(34, 211, 238, 0.16);
+    --border-strong: rgba(34, 211, 238, 0.36);
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --accent-cyan: #22d3ee;
+  }
+
+  html,
+  body {
+    font-family: "Plus Jakarta Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  .font-mono-tabular {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom sleek command-center scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(6, 15, 29, 0.7);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(56, 189, 248, 0.25);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.45);
+}
+
+.command-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(34, 211, 238, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(34, 211, 238, 0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Amap 2.0 map container & satellite tile overrides (prevent Tailwind img max-width: 100% from collapsing tiles) */
+.amap-container img,
+.amap-layers img,
+.amap-layer-tile img {
+  max-width: none !important;
+}
+
+.amap-campus-blueprint,
+.amap-campus-blueprint.amap-container,
+.amap-campus-blueprint .amap-container {
+  background: transparent !important;
+}
+
+.amap-campus-blueprint .amap-layer-tile {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+.amap-campus-sat,
+.amap-campus-sat.amap-container,
+.amap-campus-sat .amap-container {
+  background: #050e1c !important;
+}
+
+.amap-campus-sat .amap-layer-tile {
+  opacity: 1 !important;
+  filter: brightness(0.88) contrast(1.08);
+}
+
