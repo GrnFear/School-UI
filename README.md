@@ -1,0 +1,2 @@
+# School-UI
+private
